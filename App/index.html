@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ganado Saludable</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Bienvenida -->
+    <div id="welcome-screen" class="screen">
+        <h1>🐄 Gracias por cuidar de tus vacas 🐄</h1>
+        <button onclick="showLogin()">Iniciar Sesión</button>
+        <button onclick="showRegister()">Registrarse</button>
+    </div>
+
+    <!-- Registro -->
+    <div id="register-screen" class="screen hidden">
+        <h2>Crear cuenta</h2>
+        <input type="email" id="reg-email" placeholder="Correo Gmail">
+        <input type="password" id="reg-pass" placeholder="Contraseña">
+        <button onclick="registerUser()">Registrarse</button>
+        <p onclick="showLogin()">¿Ya tienes cuenta? Iniciar sesión</p>
+    </div>
+
+    <!-- Login -->
+    <div id="login-screen" class="screen hidden">
+        <h2>Iniciar sesión</h2>
+        <input type="email" id="login-email" placeholder="Correo Gmail">
+        <input type="password" id="login-pass" placeholder="Contraseña">
+        <button onclick="loginUser()">Entrar</button>
+        <p onclick="showRegister()">¿No tienes cuenta? Registrarse</p>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard-screen" class="screen hidden">
+        <h2>Bienvenido, <span id="user-name"></span></h2>
+
+        <!-- Mensaje y botones iniciales -->
+        <div id="first-action" class="first-action">
+            <p class="highlight-text">¡Empieza con tu primer registro!</p>
+            <div class="first-buttons">
+                <button onclick="showAddVaccine()">Agregar tu primer animal 🐄</button>
+                <button onclick="showHistory()">Ver historial 📋</button>
+            </div>
+        </div>
+
+        <div class="dashboard-cards">
+            <div class="card">
+                <h3>Vacunas Registradas</h3>
+                <p id="vaccine-count">0</p>
+            </div>
+            <div class="card">
+                <h3>Próxima Dosis</h3>
+                <p id="next-dose">-</p>
+            </div>
+        </div>
+        <button onclick="showAddVaccine()">Registrar Vacuna 🐄</button>
+        <button onclick="showHistory()">Historial 📋</button>
+        <button onclick="showProfile()">Perfil ⚙️</button>
+
+        <!-- Barra inferior -->
+        <div class="bottom-bar">
+            <button onclick="showDashboard()">🏠 Inicio</button>
+            <button onclick="showAddVaccine()">💉 Vacunas</button>
+            <button onclick="showHistory()">📋 Historial</button>
+            <button onclick="showProfile()">⚙️ Perfil</button>
+        </div>
+    </div>
+
+    <!-- Agregar Vacuna -->
+    <div id="add-vaccine-screen" class="screen hidden">
+        <h2>Registrar Vacuna</h2>
+        <div class="form-group">
+            <input type="text" id="animal-name" placeholder="Nombre del animal">
+            <input type="text" id="vaccine-name" placeholder="Nombre de la vacuna">
+            <input type="date" id="vaccine-date">
+        </div>
+        <button onclick="addVaccine()">Guardar Vacuna</button>
+        <button class="secondary" onclick="showDashboard()">Volver</button>
+    </div>
+
+    <!-- Historial -->
+    <div id="history-screen" class="screen hidden">
+        <h2>Historial de Vacunas</h2>
+        <ul id="vaccine-history"></ul>
+        <button class="secondary" onclick="showDashboard()">Volver</button>
+    </div>
+
+    <!-- Perfil / Herramientas -->
+    <div id="profile-screen" class="screen hidden">
+        <h2>Perfil y Ajustes</h2>
+        <input type="text" id="edit-username" placeholder="Editar nombre">
+        <button onclick="updateProfile()">Guardar Cambios</button>
+        <button class="secondary" onclick="logoutUser()">Cerrar Sesión</button>
+        <button class="secondary" onclick="showDashboard()">Volver</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
